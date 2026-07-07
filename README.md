@@ -31,8 +31,28 @@ Unit tests, hardware-in-the-loop tests, and performance benchmarks (detailed in 
 
 `Python` · `OpenCV` · `Raspberry Pi 4` · `Flask` · `PCA9685` · `PyGame`
 
+## Source code
+
+```
+src/
+├── server.py            # Flask server — MJPEG feed, scan routines, progress/history/graph APIs
+├── arm_control.py       # PCA9685 servo control — smooth interpolation, calibration, limit-switch e-stop
+├── aruco_detection.py   # Threaded camera capture + ArUco 4x4 detection with ID overlays
+├── joystick_control.py  # PyGame gamepad manual override (axes → joints, buttons → gripper)
+├── scan_logger.py       # Excel scan log (timestamp, plate, detection flag, duration)
+├── config.json          # Servo channels, calibration offsets, preset scan positions
+└── requirements.txt
+```
+
+Run on a Raspberry Pi 4 with the PCA9685 + camera connected:
+
+```bash
+pip install -r src/requirements.txt
+cd src && python server.py   # dashboard at http://<pi-ip>:5000
+```
+
+> The source in this repo was reconstructed from the architecture documented in the [original project report](./Project_Report.pdf) (the original Pi's filesystem was not preserved). Endpoints, motion routines, threading model, and logging format match the reported design.
+
 ## Team
 
 Built with Oloruntimilehin Olajonlu, Mavra Muzmmal, Dhwani Soni, and Prabhpreet Singh.
-
-> ⚠️ Source code from the original lab environment is being recovered and will be added to this repo. The full design, architecture, and validation results are documented in the report above.
