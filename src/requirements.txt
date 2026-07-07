@@ -1,0 +1,6 @@
+flask
+opencv-contrib-python
+adafruit-circuitpython-servokit
+pygame
+openpyxl
+RPi.GPIO

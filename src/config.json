@@ -1,0 +1,17 @@
+{
+  "_note": "Servo channels, calibration offsets, and preset scan positions. Offsets compensate mechanical backlash per-servo (calibrated on the physical arm).",
+  "servos": {
+    "base":     { "channel": 0, "min_deg": 0, "max_deg": 180, "home_deg": 90, "offset_deg": 0,  "min_pulse_us": 500, "max_pulse_us": 2500 },
+    "shoulder": { "channel": 1, "min_deg": 15, "max_deg": 165, "home_deg": 90, "offset_deg": -2, "min_pulse_us": 500, "max_pulse_us": 2500 },
+    "elbow":    { "channel": 2, "min_deg": 10, "max_deg": 170, "home_deg": 90, "offset_deg": 3,  "min_pulse_us": 500, "max_pulse_us": 2500 },
+    "wrist":    { "channel": 3, "min_deg": 0, "max_deg": 180, "home_deg": 90, "offset_deg": 0,  "min_pulse_us": 500, "max_pulse_us": 2500 },
+    "gripper":  { "channel": 4, "min_deg": 30, "max_deg": 120, "home_deg": 75, "offset_deg": 0,  "min_pulse_us": 500, "max_pulse_us": 2500 }
+  },
+  "scan_positions": {
+    "home":  { "base": 90,  "shoulder": 90,  "elbow": 90,  "wrist": 90 },
+    "front": { "base": 90,  "shoulder": 60,  "elbow": 110, "wrist": 90 },
+    "back":  { "base": 90,  "shoulder": 120, "elbow": 70,  "wrist": 90 },
+    "left":  { "base": 35,  "shoulder": 80,  "elbow": 100, "wrist": 90 },
+    "right": { "base": 145, "shoulder": 80,  "elbow": 100, "wrist": 90 }
+  }
+}
